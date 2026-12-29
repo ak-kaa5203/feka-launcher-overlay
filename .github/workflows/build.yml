@@ -83,13 +83,13 @@ jobs:
           echo "#MAGISK" > pkg/META-INF/com/google/android/updater-script
           chmod 755 pkg/META-INF/com/google/android/update-binary pkg/customize.sh
 
-          (cd pkg && zip -r9 ../feka-launcher-v1.3.zip .)
-          ls -lh feka-launcher-v1.3.zip build/FekaLauncherOverlay.apk
+          (cd pkg && zip -r9 ../feka-launcher-v1.4.zip .)
+          ls -lh feka-launcher-v1.4.zip build/FekaLauncherOverlay.apk
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: feka-launcher-overlay
           path: |
-            feka-launcher-v1.3.zip
+            feka-launcher-v1.4.zip
             build/FekaLauncherOverlay.apk

@@ -3,4 +3,8 @@
     <!-- AMOLED dark long-press popup surfaces (stock: #ff171717 / #ff191919) -->
     <color name="popup_color_primary_dark">#ff050505</color>
     <color name="popup_color_tertiary_dark">#ff101010</color>
+    <!-- Aesthetic dark glass folder colors (v1.4) -->
+    <color name="folder_background_dark">#e60c0c0c</color>
+    <color name="folder_preview_dark">#cc141414</color>
+    <color name="folder_text_color_dark">#fff5f5f5</color>
 </resources>

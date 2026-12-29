@@ -1,6 +1,6 @@
 id=feka-launcher
 name=feka Trebuchet 5x6 Overlay (munch)
-version=v1.3
-versionCode=4
+version=v1.4
+versionCode=5
 author=ak-kaa5203
-description=Systemless RRO overlay for LineageOS 23.2 Trebuchet: 16dp margins, 4dp dots, 34 dock bottom, 14dp folder pad, 24dp drawer pill, compact recents, AMOLED popups, snappy 130/260/200ms anims.
+description=Systemless RRO overlay for LineageOS 23.2 Trebuchet: 16dp margins, 4dp dots, 34 dock bottom, 14dp folder pad, 24dp drawer pill, compact recents, AMOLED popups & dark glass folders, snappy anims.
