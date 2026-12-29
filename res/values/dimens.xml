@@ -15,4 +15,10 @@
     <dimen name="all_apps_header_top_padding">24dp</dimen>
     <dimen name="all_apps_header_bottom_padding">8dp</dimen>
     <dimen name="all_apps_search_bar_bottom_padding">28dp</dimen>
+
+    <!-- Recents polish (v1.3) -->
+    <dimen name="overview_task_margin">12dp</dimen>
+    <dimen name="overview_page_spacing">12dp</dimen>
+    <dimen name="overview_actions_top_margin">16dp</dimen>
+    <dimen name="task_card_margin">6dp</dimen>
 </resources>

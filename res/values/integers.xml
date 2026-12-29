@@ -2,4 +2,7 @@
 <resources>
     <!-- Snappier folder open/close animation (stock: 200ms) -->
     <integer name="config_materialFolderExpandDuration">130</integer>
+    <!-- Snappier icon drag/drop animations (stock: 500ms / 500ms) -->
+    <integer name="config_dropAnimMaxDuration">260</integer>
+    <integer name="config_dragOutlineFadeTime">200</integer>
 </resources>

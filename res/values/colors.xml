@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AMOLED dark long-press popup surfaces (stock: #ff171717 / #ff191919) -->
+    <color name="popup_color_primary_dark">#ff050505</color>
+    <color name="popup_color_tertiary_dark">#ff101010</color>
+</resources>
