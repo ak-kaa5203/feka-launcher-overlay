@@ -31,32 +31,17 @@ jobs:
           # 1. Compile overlay resources
           "$BT/aapt2" compile --dir res -o build/compiled.zip
 
-          # 2. Link base overlay APK
+          # 2. Link overlay APK (dimens.xml only; avoids res/xml res-auto package-ID mismatch crash)
           "$BT/aapt2" link \
             -I "$PL/android.jar" \
             --manifest AndroidManifest.xml \
             -o build/unsigned.apk \
             build/compiled.zip
 
-          # 3. Replace placeholder res/xml/device_profiles.xml with exact patched binary XML from device APK
-          python3 - <<'PY'
-          import zipfile
-          src = "build/unsigned.apk"
-          dst = "build/patched.apk"
-          patched_xml = open("patched/device_profiles.xml", "rb").read()
-          with zipfile.ZipFile(src, "r") as zin, zipfile.ZipFile(dst, "w") as zout:
-              for item in zin.infolist():
-                  if item.filename == "res/xml/device_profiles.xml":
-                      zout.writestr(item, patched_xml)
-                  else:
-                      zout.writestr(item, zin.read(item.filename))
-          print("Injected patched binary res/xml/device_profiles.xml successfully!")
-          PY
+          # 3. Align APK (required for Android 11+ RRO & resources.arsc)
+          "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
 
-          # 4. Align APK (required for Android 11+ RRO & resources.arsc)
-          "$BT/zipalign" -f -p 4 build/patched.apk build/aligned.apk
-
-          # 5. Generate signing key and sign APK (v1 + v2 + v3)
+          # 4. Generate signing key and sign APK (v1 + v2 + v3)
           keytool -genkeypair -v \
             -keystore build/overlay.jks \
             -alias feka \
@@ -98,13 +83,13 @@ jobs:
           echo "#MAGISK" > pkg/META-INF/com/google/android/updater-script
           chmod 755 pkg/META-INF/com/google/android/update-binary pkg/customize.sh
 
-          (cd pkg && zip -r9 ../feka-launcher-v1.0.zip .)
-          ls -lh feka-launcher-v1.0.zip build/FekaLauncherOverlay.apk
+          (cd pkg && zip -r9 ../feka-launcher-v1.1.zip .)
+          ls -lh feka-launcher-v1.1.zip build/FekaLauncherOverlay.apk
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: feka-launcher-overlay
           path: |
-            feka-launcher-v1.0.zip
+            feka-launcher-v1.1.zip
             build/FekaLauncherOverlay.apk
