@@ -1,0 +1,110 @@
+name: Build feka Launcher3 RRO Overlay
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Locate Android SDK Tools
+        id: sdk
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)
+          PL=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -n 1)
+          echo "bt=$BT" >> "$GITHUB_OUTPUT"
+          echo "pl=$PL" >> "$GITHUB_OUTPUT"
+          echo "Using build-tools=$BT platform=$PL"
+
+      - name: Compile & Sign FekaLauncherOverlay.apk
+        run: |
+          BT="${{ steps.sdk.outputs.bt }}"
+          PL="${{ steps.sdk.outputs.pl }}"
+          mkdir -p build
+
+          # 1. Compile overlay resources
+          "$BT/aapt2" compile --dir res -o build/compiled.zip
+
+          # 2. Link base overlay APK
+          "$BT/aapt2" link \
+            -I "$PL/android.jar" \
+            --manifest AndroidManifest.xml \
+            -o build/unsigned.apk \
+            build/compiled.zip
+
+          # 3. Replace placeholder res/xml/device_profiles.xml with exact patched binary XML from device APK
+          python3 - <<'PY'
+          import zipfile
+          src = "build/unsigned.apk"
+          dst = "build/patched.apk"
+          patched_xml = open("patched/device_profiles.xml", "rb").read()
+          with zipfile.ZipFile(src, "r") as zin, zipfile.ZipFile(dst, "w") as zout:
+              for item in zin.infolist():
+                  if item.filename == "res/xml/device_profiles.xml":
+                      zout.writestr(item, patched_xml)
+                  else:
+                      zout.writestr(item, zin.read(item.filename))
+          print("Injected patched binary res/xml/device_profiles.xml successfully!")
+          PY
+
+          # 4. Align APK (required for Android 11+ RRO & resources.arsc)
+          "$BT/zipalign" -f -p 4 build/patched.apk build/aligned.apk
+
+          # 5. Generate signing key and sign APK (v1 + v2 + v3)
+          keytool -genkeypair -v \
+            -keystore build/overlay.jks \
+            -alias feka \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass fekaoverlay -keypass fekaoverlay \
+            -dname "CN=feka, O=fekaLab, C=ID"
+
+          "$BT/apksigner" sign \
+            --ks build/overlay.jks \
+            --ks-pass pass:fekaoverlay \
+            --key-pass pass:fekaoverlay \
+            --ks-key-alias feka \
+            --out build/FekaLauncherOverlay.apk \
+            build/aligned.apk
+
+          "$BT/apksigner" verify build/FekaLauncherOverlay.apk
+          "$BT/aapt2" dump badging build/FekaLauncherOverlay.apk | head -n 10
+
+      - name: Package KernelSU Module ZIP
+        run: |
+          mkdir -p pkg/META-INF/com/google/android
+          mkdir -p pkg/system/product/overlay/FekaLauncherOverlay
+          cp module/module.prop module/customize.sh pkg/
+          cp build/FekaLauncherOverlay.apk pkg/system/product/overlay/FekaLauncherOverlay/FekaLauncherOverlay.apk
+
+          cat > pkg/META-INF/com/google/android/update-binary <<'EOF'
+          #!/sbin/sh
+          OUTFD=$2
+          ZIPFILE=$3
+          if [ -f /data/adb/ksu/bin/ksud ]; then
+              ui_print() { echo "ui_print $1" > /proc/self/fd/$OUTFD; echo "ui_print" > /proc/self/fd/$OUTFD; }
+          fi
+          TMPDIR=/dev/tmp/feka-launcher
+          rm -rf "$TMPDIR"
+          mkdir -p "$TMPDIR"
+          unzip -o "$ZIPFILE" -d "$TMPDIR" >&2
+          echo "Use KernelSU / ZephyrSU / MidoriSU Manager to flash this module."
+          EOF
+          echo "#MAGISK" > pkg/META-INF/com/google/android/updater-script
+          chmod 755 pkg/META-INF/com/google/android/update-binary pkg/customize.sh
+
+          (cd pkg && zip -r9 ../feka-launcher-v1.0.zip .)
+          ls -lh feka-launcher-v1.0.zip build/FekaLauncherOverlay.apk
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: feka-launcher-overlay
+          path: |
+            feka-launcher-v1.0.zip
+            build/FekaLauncherOverlay.apk
