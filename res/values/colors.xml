@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- AMOLED dark long-press popup surfaces (stock: #ff171717 / #ff191919) -->
-    <color name="popup_color_primary_dark">#ff050505</color>
-    <color name="popup_color_tertiary_dark">#ff101010</color>
-    <!-- Aesthetic dark glass folder colors (v1.4) -->
-    <color name="folder_background_dark">#e60c0c0c</color>
-    <color name="folder_preview_dark">#cc141414</color>
-    <color name="folder_text_color_dark">#fff5f5f5</color>
+    <!-- Deep Sea Glass popups (~65–70% opacity for 120Hz orbs behind) -->
+    <color name="popup_color_primary_dark">#a6040e1a</color>
+    <color name="popup_color_tertiary_dark">#b30a1e33</color>
+    <!-- Deep Sea Glass folders (~60% opacity + crisp ice-white text) -->
+    <color name="folder_background_dark">#9904101f</color>
+    <color name="folder_preview_dark">#80081c30</color>
+    <color name="folder_text_color_dark">#fff2f9ff</color>
 </resources>

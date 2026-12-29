@@ -21,4 +21,7 @@
     <dimen name="overview_page_spacing">12dp</dimen>
     <dimen name="overview_actions_top_margin">16dp</dimen>
     <dimen name="task_card_margin">6dp</dimen>
+
+    <!-- Frosted blur depth (v1.5 Deep Sea Glass) -->
+    <dimen name="max_depth_blur_radius_enhanced">24dp</dimen>
 </resources>
