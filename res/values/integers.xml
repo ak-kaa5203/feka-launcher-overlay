@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Snappier folder open/close animation (stock: 200ms) -->
+    <integer name="config_materialFolderExpandDuration">130</integer>
+</resources>

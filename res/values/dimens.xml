@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Home & Workspace spacing (v1.1) -->
     <dimen name="dynamic_grid_left_right_margin">16dp</dimen>
     <dimen name="dynamic_grid_edge_margin">14dp</dimen>
     <dimen name="dynamic_grid_hotseat_side_padding">12dp</dimen>
+
+    <!-- Home & Dock polish (v1.2) -->
+    <dimen name="page_indicator_dot_size">4dp</dimen>
+    <item name="hotseat_bar_bottom_space_default" format="float" type="dimen">34.0</item>
+    <dimen name="folder_content_padding_left_right">14dp</dimen>
+
+    <!-- App Drawer polish (v1.2) -->
+    <dimen name="all_apps_header_pill_corner_radius">24dp</dimen>
+    <dimen name="all_apps_header_top_padding">24dp</dimen>
+    <dimen name="all_apps_header_bottom_padding">8dp</dimen>
+    <dimen name="all_apps_search_bar_bottom_padding">28dp</dimen>
 </resources>

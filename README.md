@@ -1,8 +1,9 @@
 # feka Trebuchet 5x6 Overlay (`munch`)
 
-Systemless KernelSU RRO overlay for LineageOS 23.2 **Trebuchet (`com.android.launcher3`)** on POCO F4 (`munch`, Android 16):
-- `dynamic_grid_left_right_margin`: **`8dp` → `16dp`**
-- `dynamic_grid_edge_margin`: **`10.77dp` → `14dp`**
-- `dynamic_grid_hotseat_side_padding`: **`0dp` → `12dp`**
+Systemless KernelSU RRO overlay (`v1.2`) for LineageOS 23.2 **Trebuchet (`com.android.launcher3`)** on POCO F4 (`munch`, Android 16):
+- **Home & Workspace:** `dynamic_grid_left_right_margin`: `8dp → 16dp`, `dynamic_grid_edge_margin`: `10.77dp → 14dp`, `dynamic_grid_hotseat_side_padding`: `0dp → 12dp`
+- **Home & Dock polish:** `page_indicator_dot_size`: `6dp → 4dp`, `hotseat_bar_bottom_space_default`: `48 → 34`, `folder_content_padding_left_right`: `8dp → 14dp`
+- **App Drawer polish:** `all_apps_header_pill_corner_radius`: `12dp → 24dp`, `all_apps_header_top_padding`: `36dp → 24dp`, `all_apps_header_bottom_padding`: `12dp → 8dp`, `all_apps_search_bar_bottom_padding`: `42dp → 28dp`
+- **Animation:** `config_materialFolderExpandDuration`: `200ms → 130ms`
 
-> Note: `res/xml/device_profiles.xml` is intentionally excluded in v1.1 because Android RRO remaps package IDs (`0x7f` → dynamic), causing `InvariantDeviceProfile.initGrid` NPE on Launcher3's custom `res-auto` attrs (`0x7f04...`). Requires disabling `Umount modules` (without root) for `com.android.launcher3` in ZephyrSU Manager.
+> Note: `res/xml/device_profiles.xml` is excluded because Android RRO remaps package IDs (`0x7f` → dynamic), causing `InvariantDeviceProfile.initGrid` NPE on Launcher3's custom `res-auto` attrs (`0x7f04...`). Disable `Umount modules` (keeping Superuser OFF) for `com.android.launcher3` in ZephyrSU Manager.
